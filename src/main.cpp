@@ -1,17 +1,3 @@
-#include <Arduino.h>
-void setup()
-{
-  Serial.begin(9600);
-  Serial.println(F("Eye of Velnius"));
-  Serial.println(F("In Greyhawk mythology, Velnius is god of the Sky and Weather."));
-}
-
-void loop()
-{
-  // put your main code here, to run repeatedly:
-}
-
-#if 0
 
 // DHT Temperature & Humidity Sensor
 // Unified Sensor Library Example
@@ -26,7 +12,7 @@ void loop()
 #include <DHT.h>
 #include <DHT_U.h>
 
-#define DHTPIN 4      // Digital pin connected to the DHT sensor
+#define DHTPIN 4 // Digital pin connected to the DHT sensor
 // Feather HUZZAH ESP8266 note: use pins 3, 4, 5, 12, 13 or 14 --
 // Pin 15 can work but DHT must be disconnected during program upload.
 
@@ -131,4 +117,3 @@ void loop()
     Serial.println(F("%"));
   }
 }
-#endif
