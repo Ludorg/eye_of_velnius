@@ -26,3 +26,59 @@ sudo chown -R influxdb /var/lib/influxdb/data/
 create database telegraf
 create user telegraf with password
 ```
+
+```bash
+sudo systemctl start telegraf
+sudo systemctl enable telegraf
+```
+
+```bash
+wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
+sudo apt-get update
+sudo apt-get install grafana -y
+
+wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
+
+sudo systemctl unmask grafana-server.service
+sudo systemctl start grafana-server
+sudo systemctl enable grafana-server.service
+
+```
+
+```plantuml
+
+node rpi
+database db
+rpi - db
+
+node "DHT11" as temp
+node "ESP32-WROOM-32" as dev
+
+dev <-- temp
+
+node "DHT11" as temp2
+node "ESP32-WROOM-32" as dev2
+
+dev2 <-- temp2
+
+node "DHT11" as temp3
+node "ESP32-WROOM-32" as dev3
+node "Rain Jauge" as rain
+node "Light Sensor" as light
+dev3 <-- temp3
+dev3 <-- rain
+dev3 <-- light
+
+rpi <-- dev
+rpi <-- dev2
+rpi <-- dev3
+
+
+
+```
+
+## About
+
+[Velnius](https://greyhawkonline.com/greyhawkwiki/Velnius) is the Oeridian god of the Sky and Weather.

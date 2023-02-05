@@ -1,0 +1,685 @@
+[
+    {
+        "id": "d3d5ef83.35e59",
+        "type": "tab",
+        "label": "Velnius-Sensors",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "2874a901.f009a6",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#0eb8c0",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "1a9e1022.afe24",
+        "type": "ui_tab",
+        "name": "Sensors",
+        "icon": "fa-thermometer-three-quarters ",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "8cdad456.1d8538",
+        "type": "ui_group",
+        "name": "Bureau",
+        "tab": "1a9e1022.afe24",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d9d002dc.492fe",
+        "type": "ui_group",
+        "name": "Salon",
+        "tab": "1a9e1022.afe24",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "649c2249.3d223c",
+        "type": "ui_tab",
+        "name": "Charts",
+        "icon": "show_chart",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "b973248b.1eccc8",
+        "type": "ui_group",
+        "name": "Group 1",
+        "tab": "649c2249.3d223c",
+        "order": 1,
+        "disp": false,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2b7ac01b.fc984",
+        "type": "ui_group",
+        "name": "SENSORS",
+        "tab": "",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "54239d4f.6a7c84",
+        "type": "ui_group",
+        "name": "Extérieur",
+        "tab": "1a9e1022.afe24",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "53afd33e.b961ac",
+        "type": "ui_gauge",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "group": "8cdad456.1d8538",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": "10",
+        "max": "40",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1310,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "819c133d.e3968",
+        "type": "ui_gauge",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "group": "8cdad456.1d8538",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1300,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "7feb611c.602b3",
+        "type": "http in",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "url": "/update-data",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 160,
+        "wires": [
+            [
+                "75c2e5ea.d8530c",
+                "de7a4235.15e24",
+                "c9f01700.3b24c8"
+            ]
+        ]
+    },
+    {
+        "id": "eb666e8b.84659",
+        "type": "function",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "func": "temp = { payload: msg.payload.temp };\nhumidity = { payload: msg.payload.hum };\ntime = { payload: msg.payload.time };\nreturn [temp, humidity, time];",
+        "outputs": 3,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1080,
+        "y": 140,
+        "wires": [
+            [
+                "53afd33e.b961ac"
+            ],
+            [
+                "819c133d.e3968"
+            ],
+            [
+                "55e4d217.bacb7c"
+            ]
+        ]
+    },
+    {
+        "id": "75c2e5ea.d8530c",
+        "type": "http response",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "statusCode": "200",
+        "headers": {},
+        "x": 440,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "de7a4235.15e24",
+        "type": "debug",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 450,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "c9f01700.3b24c8",
+        "type": "json",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 410,
+        "y": 160,
+        "wires": [
+            [
+                "47bb7726.fded88"
+            ]
+        ]
+    },
+    {
+        "id": "be7517fd.27c918",
+        "type": "file",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "filename": "/home/pi/out.txt",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 1000,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b01007c7.9fc168",
+        "type": "csv",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "sep": ";",
+        "hdrin": "",
+        "hdrout": "none",
+        "multi": "one",
+        "ret": "\\n",
+        "temp": "time,name,temp,hum",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 810,
+        "y": 420,
+        "wires": [
+            [
+                "be7517fd.27c918"
+            ]
+        ]
+    },
+    {
+        "id": "47bb7726.fded88",
+        "type": "moment",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "topic": "",
+        "input": "",
+        "inputType": "date",
+        "inTz": "Europe/Paris",
+        "adjAmount": 0,
+        "adjType": "days",
+        "adjDir": "add",
+        "format": "",
+        "locale": "en-GB",
+        "output": "payload.time",
+        "outputType": "msg",
+        "outTz": "Europe/Paris",
+        "x": 600,
+        "y": 160,
+        "wires": [
+            [
+                "b01007c7.9fc168",
+                "c45c7e6e.cced3"
+            ]
+        ]
+    },
+    {
+        "id": "55e4d217.bacb7c",
+        "type": "ui_text",
+        "z": "d3d5ef83.35e59",
+        "group": "8cdad456.1d8538",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Last update",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1350,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "c45c7e6e.cced3",
+        "type": "switch",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "property": "payload.name",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "sensor-1",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "sensor-2",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "sensor-3",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 890,
+        "y": 160,
+        "wires": [
+            [
+                "eb666e8b.84659"
+            ],
+            [
+                "2789bce7.5601f4"
+            ],
+            [
+                "f2b68316.bba5b"
+            ]
+        ]
+    },
+    {
+        "id": "5fa95f53.dfc9c",
+        "type": "ui_gauge",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "group": "d9d002dc.492fe",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": "10",
+        "max": "40",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1490,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "b1e0c38.6bc6f4",
+        "type": "ui_gauge",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "group": "d9d002dc.492fe",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1480,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "2789bce7.5601f4",
+        "type": "function",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "func": "temp = { payload: msg.payload.temp };\nhumidity = { payload: msg.payload.hum };\ntime = { payload: msg.payload.time };\nreturn [temp, humidity, time];",
+        "outputs": 3,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1240,
+        "y": 540,
+        "wires": [
+            [
+                "5fa95f53.dfc9c"
+            ],
+            [
+                "b1e0c38.6bc6f4"
+            ],
+            [
+                "63ee829f.8e598c"
+            ]
+        ]
+    },
+    {
+        "id": "63ee829f.8e598c",
+        "type": "ui_text",
+        "z": "d3d5ef83.35e59",
+        "group": "d9d002dc.492fe",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Last update",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1530,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "f69e4e8a.283b3",
+        "type": "ui_gauge",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "group": "54239d4f.6a7c84",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "45",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1550,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "8f7fdf53.ad779",
+        "type": "ui_gauge",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "group": "54239d4f.6a7c84",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1540,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "f2b68316.bba5b",
+        "type": "function",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "func": "temp = { payload: msg.payload.temp };\nhumidity = { payload: msg.payload.hum };\ntime = { payload: msg.payload.time };\nreturn [temp, humidity, time];",
+        "outputs": 3,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1320,
+        "y": 920,
+        "wires": [
+            [
+                "f69e4e8a.283b3"
+            ],
+            [
+                "8f7fdf53.ad779"
+            ],
+            [
+                "63dd803c.c5e7c"
+            ]
+        ]
+    },
+    {
+        "id": "63dd803c.c5e7c",
+        "type": "ui_text",
+        "z": "d3d5ef83.35e59",
+        "group": "54239d4f.6a7c84",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Last update",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1590,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "edb99f58.09d71",
+        "type": "ui_chart",
+        "z": "d3d5ef83.35e59",
+        "name": "",
+        "group": "b973248b.1eccc8",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "label": "chart",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 770,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    }
+]
