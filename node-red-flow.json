@@ -7,176 +7,6 @@
         "info": ""
     },
     {
-        "id": "2874a901.f009a6",
-        "type": "ui_base",
-        "theme": {
-            "name": "theme-dark",
-            "lightTheme": {
-                "default": "#0094CE",
-                "baseColor": "#0094CE",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": true,
-                "reset": false
-            },
-            "darkTheme": {
-                "default": "#097479",
-                "baseColor": "#097479",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": true,
-                "reset": false
-            },
-            "customTheme": {
-                "name": "Untitled Theme 1",
-                "default": "#4B7930",
-                "baseColor": "#4B7930",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-            },
-            "themeState": {
-                "base-color": {
-                    "default": "#097479",
-                    "value": "#097479",
-                    "edited": false
-                },
-                "page-titlebar-backgroundColor": {
-                    "value": "#097479",
-                    "edited": false
-                },
-                "page-backgroundColor": {
-                    "value": "#111111",
-                    "edited": false
-                },
-                "page-sidebar-backgroundColor": {
-                    "value": "#333333",
-                    "edited": false
-                },
-                "group-textColor": {
-                    "value": "#0eb8c0",
-                    "edited": false
-                },
-                "group-borderColor": {
-                    "value": "#555555",
-                    "edited": false
-                },
-                "group-backgroundColor": {
-                    "value": "#333333",
-                    "edited": false
-                },
-                "widget-textColor": {
-                    "value": "#eeeeee",
-                    "edited": false
-                },
-                "widget-backgroundColor": {
-                    "value": "#097479",
-                    "edited": false
-                },
-                "widget-borderColor": {
-                    "value": "#333333",
-                    "edited": false
-                },
-                "base-font": {
-                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-                }
-            },
-            "angularTheme": {
-                "primary": "indigo",
-                "accents": "blue",
-                "warn": "red",
-                "background": "grey",
-                "palette": "light"
-            }
-        },
-        "site": {
-            "name": "Node-RED Dashboard",
-            "hideToolbar": "false",
-            "allowSwipe": "false",
-            "lockMenu": "false",
-            "allowTempTheme": "true",
-            "dateFormat": "DD/MM/YYYY",
-            "sizes": {
-                "sx": 48,
-                "sy": 48,
-                "gx": 6,
-                "gy": 6,
-                "cx": 6,
-                "cy": 6,
-                "px": 0,
-                "py": 0
-            }
-        }
-    },
-    {
-        "id": "1a9e1022.afe24",
-        "type": "ui_tab",
-        "name": "Sensors",
-        "icon": "fa-thermometer-three-quarters ",
-        "order": 1,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "8cdad456.1d8538",
-        "type": "ui_group",
-        "name": "Bureau",
-        "tab": "1a9e1022.afe24",
-        "order": 1,
-        "disp": true,
-        "width": "6",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "d9d002dc.492fe",
-        "type": "ui_group",
-        "name": "Salon",
-        "tab": "1a9e1022.afe24",
-        "order": 2,
-        "disp": true,
-        "width": "6",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "649c2249.3d223c",
-        "type": "ui_tab",
-        "name": "Charts",
-        "icon": "show_chart",
-        "order": 2,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "b973248b.1eccc8",
-        "type": "ui_group",
-        "name": "Group 1",
-        "tab": "649c2249.3d223c",
-        "order": 1,
-        "disp": false,
-        "width": "6",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "2b7ac01b.fc984",
-        "type": "ui_group",
-        "name": "SENSORS",
-        "tab": "",
-        "order": 1,
-        "disp": true,
-        "width": "6",
-        "collapse": false
-    },
-    {
-        "id": "54239d4f.6a7c84",
-        "type": "ui_group",
-        "name": "Extérieur",
-        "tab": "1a9e1022.afe24",
-        "order": 3,
-        "disp": true,
-        "width": "6",
-        "collapse": false,
-        "className": ""
-    },
-    {
         "id": "53afd33e.b961ac",
         "type": "ui_gauge",
         "z": "d3d5ef83.35e59",
@@ -681,5 +511,67 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "8cdad456.1d8538",
+        "type": "ui_group",
+        "name": "Bureau",
+        "tab": "1a9e1022.afe24",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d9d002dc.492fe",
+        "type": "ui_group",
+        "name": "Salon",
+        "tab": "1a9e1022.afe24",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "54239d4f.6a7c84",
+        "type": "ui_group",
+        "name": "Extérieur",
+        "tab": "1a9e1022.afe24",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b973248b.1eccc8",
+        "type": "ui_group",
+        "name": "Group 1",
+        "tab": "649c2249.3d223c",
+        "order": 1,
+        "disp": false,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "1a9e1022.afe24",
+        "type": "ui_tab",
+        "name": "Sensors",
+        "icon": "fa-thermometer-three-quarters ",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "649c2249.3d223c",
+        "type": "ui_tab",
+        "name": "Charts",
+        "icon": "show_chart",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
     }
 ]
