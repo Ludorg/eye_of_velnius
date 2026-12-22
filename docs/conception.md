@@ -111,6 +111,137 @@ La page est un fichier unique, sans bibliothèque extérieure. Elle fonctionne d
 
 `installer.sh` installe tout et peut être relancé sans perdre les comptes ni les mesures. `ajouter_capteur.sh` crée le compte d’un capteur. Le système démarre les programmes avec le Pi et les relance 5 s après une panne.
 
+## Comprendre la partie web
+
+Le serveur envoie des nombres, et c’est le navigateur qui dessine. Le Pi 400 a donc peu de travail, même si plusieurs appareils regardent la page.
+
+### Ce qui se passe à l’ouverture
+
+1. Le navigateur demande `/` au Pi 400, sur le port 8080. Il reçoit `page.html`, environ 21 Ko.
+2. Il lit ce fichier, affiche la structure, puis lance le programme JavaScript qu’il contient.
+3. Ce programme demande `/api/dernieres` et reçoit la dernière valeur de chaque capteur, environ 1 Ko.
+4. Il demande `/api/historique?heures=24` et reçoit les points des courbes, environ 36 Ko.
+5. Il construit les tuiles, choisit la couleur des voyants et trace les courbes.
+6. Il redemande ensuite les données à intervalle régulier, puis redessine les tuiles et les courbes sans recharger la page.
+
+Mesuré sur le Pi 400 le 22 décembre 2026, avec moins d’un jour d’historique : 4 ms pour les dernières valeurs, environ 60 ms pour la vue 24 heures.
+
+### Le rôle de chaque langage
+
+| Langage | Rôle | Exemple dans la page |
+| --- | --- | --- |
+| HTML | la structure | le titre, la zone des tuiles, les boutons |
+| CSS | l’apparence | les couleurs, la grille des tuiles, le thème sombre |
+| JavaScript | le comportement | demander les données, réagir aux boutons, juger les valeurs suspectes |
+| SVG | le dessin | les courbes, les axes, le symbole de Velnius |
+
+Tout est dans le même fichier : rien à télécharger ailleurs, et rien à compiler.
+
+### Un programme JavaScript dans la page
+
+Malgré son nom, `page.html` est surtout un programme : le JavaScript occupe environ 60 % du fichier, entre les balises `<script>` et `</script>`. Le fichier est organisé ainsi :
+
+```html
+<style> … couleurs et disposition … </style>
+<div id="tuiles"></div>    <!-- vide au départ -->
+<div id="courbes"></div>   <!-- vide au départ -->
+<script> … le programme qui les remplit … </script>
+```
+
+Les zones `tuiles` et `courbes` sont vides dans le fichier. C’est le programme qui les remplit, une fois les données reçues.
+
+Deux programmes travaillent donc ensemble, sur deux machines :
+
+| | `serveur.py` | JavaScript de `page.html` |
+| --- | --- | --- |
+| Langage | Python | JavaScript |
+| Où il est rangé | sur le Pi 400 | sur le Pi 400 |
+| Où il s’exécute | sur le Pi 400, en permanence | dans le navigateur du PC ou du téléphone |
+| Quand il s’arrête | avec le Pi | quand on ferme la page |
+| Son travail | recevoir, enregistrer, calculer les moyennes | demander, afficher, dessiner |
+
+Fermer la page n’arrête donc pas l’enregistrement des mesures.
+
+### Les fonctions principales du programme
+
+| Fonction | Ce qu’elle fait |
+| --- | --- |
+| `lire` | demande une adresse au serveur et décode la réponse |
+| `dernieres` | récupère les dernières valeurs, puis met les tuiles à jour |
+| `chercherSuspects` | compare chaque valeur à celles des autres pièces |
+| `etatCapteur` | choisit le voyant : vert, orange, rouge ou gris |
+| `tuiles` | construit une tuile par pièce |
+| `historique` | récupère les points de la période choisie |
+| `dessiner`, `carte`, `courbe` | construisent les graphiques |
+| `choisir` | réagit aux boutons de période et d’affichage |
+
+La demande au serveur tient en deux lignes, simplifiées ici :
+
+```javascript
+const reponse = await fetch('api/dernieres');  // demander au Pi 400, et attendre
+const donnees = await reponse.json();          // transformer le texte en données
+```
+
+Et l’actualisation automatique en une :
+
+```javascript
+setInterval(dernieres, 10000);  // relancer « dernieres » toutes les 10 000 ms, soit 10 s
+```
+
+### Exemple : un clic sur « 7 jours »
+
+1. Le navigateur signale le clic au programme, qui appelle `choisir`.
+2. `choisir` retient la période de 168 heures, met le bouton en évidence et note ce choix dans l’adresse de la page.
+3. `historique` demande `/api/historique?heures=168` au Pi 400.
+4. `serveur.py` lit la base, regroupe les mesures et renvoie les points et les moyennes.
+5. `dessiner` remplace les anciennes courbes par les nouvelles, et `tuiles` affiche les moyennes sur 7 jours.
+
+### Le format des échanges
+
+Les données voyagent en JSON, un format texte lisible par un humain comme par un programme. Voici une mesure telle que la page la reçoit :
+
+```json
+{"capteur": "salon", "grandeur": "temperature", "id": 2, "ts": 1797958159, "valeur": 16.6}
+```
+
+`ts` est la date, en secondes depuis le 1er janvier 1970. La réponse contient aussi l’heure du serveur : l’âge d’une mesure reste donc juste même si le téléphone n’est pas à l’heure.
+
+### Comment une courbe est dessinée
+
+- **Échelle :** la page cherche la plus petite et la plus grande valeur, puis choisit des graduations rondes. Pour une même grandeur, toutes les pièces partagent la même échelle, pour rester comparables.
+- **Position :** le temps donne la position horizontale, la valeur la position verticale. Les points sont reliés par un trait.
+- **Trous :** si deux points sont trop éloignés dans le temps, le trait s’interrompt, au lieu d’inventer des valeurs.
+- **Moyenne :** elle est calculée par le serveur et dessinée en pointillés.
+
+### Le voir soi-même
+
+Sur un ordinateur, avec la page ouverte :
+
+- **Ctrl + U** affiche le fichier tel que le Pi l’envoie, JavaScript compris. Les zones des tuiles et des courbes y sont vides.
+- **F12**, puis l’onglet « Réseau », montre les demandes au serveur : une ligne `dernieres` apparaît toutes les 10 s.
+- **F12**, puis l’onglet « Éléments » ou « Inspecteur », montre la page après le travail du programme, avec les tuiles remplies.
+
+Ces outils servent à observer : une modification faite là disparaît au rechargement et ne change rien sur le Pi. Pour voir les données brutes, ajouter `/api/dernieres` à l’adresse de la page.
+
+### Où changer quoi
+
+Ces réglages sont dans la partie JavaScript de `page.html` :
+
+| Pour changer | Modifier |
+| --- | --- |
+| le nom affiché d’une pièce | `PIECES` |
+| le nom, l’unité ou l’ordre d’une grandeur | `NOMS` |
+| les périodes proposées | `PERIODES` |
+| les délais des voyants orange et rouge | `RETARD` et `MUET`, en secondes |
+| les seuils des valeurs suspectes | `DOUTE` |
+| les capteurs extérieurs, à ne pas comparer | `DEHORS` |
+
+Les couleurs sont au début de la partie CSS, une série pour le thème clair et une pour le thème sombre. Le serveur relit `page.html` à chaque visite : après une modification, il suffit de copier le fichier dans `/opt/capteurs/` et de recharger la page.
+
+### Si le serveur ne répond plus
+
+La page garde les dernières valeurs reçues, affiche « Serveur injoignable » et passe les voyants au gris. Elle continue d’essayer toutes les 10 s et se rétablit seule.
+
 ## Technologies utilisées
 
 Toutes sont libres et tournent sur place, sans abonnement ni service en ligne.
