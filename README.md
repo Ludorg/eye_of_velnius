@@ -87,7 +87,7 @@ cd serveur && python3 -m unittest -q test_capteurs
 
 L'idée date de 2022 : des ESP32 et des DHT11 répartis dans la maison, un Raspberry Pi au centre. La première version prévoyait déjà trois ESP32, un pluviomètre et un capteur de lumière, avec des affichages Bureau, Salon et Extérieur.
 
-La version de 2026 reprend ce concept, mais aucun code ni historique git.
+La version de 2026 reprend ce concept, mais aucun code ni historique git. Elle a été réalisée avec [Claude](https://claude.com/claude-code) (Anthropic).
 
 | | 2022-2023 | 2026 |
 |---|---|---|
