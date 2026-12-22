@@ -76,7 +76,6 @@ cd serveur && python3 -m unittest -q test_capteurs
 
 - **Aucun mot de passe n'est dans ce dépôt.** `secrets.yaml` et les fichiers `.env` sont ignorés par git ; seuls des exemples vides sont fournis.
 - La page n'a pas de mot de passe et MQTT n'est pas chiffré. Ne jamais ouvrir les ports 1883 et 8080 sur la box.
-- Avant de rendre ce dépôt public, noter qu'il contient des adresses du réseau local. Les noms de pièces sont neutres.
 
 ## État au 22 décembre 2026
 
@@ -104,3 +103,7 @@ La première version est conservée dans la branche [`historique`](https://githu
 ## Le nom
 
 [Velnius](https://greyhawkonline.com/greyhawkwiki/Velnius) est le dieu oeridien du Ciel et du Temps dans Greyhawk, un univers de Donjons & Dragons. Son symbole est un oiseau perché sur un nuage.
+
+## Licence
+
+[MIT](LICENSE) : réutilisation libre, à condition de conserver la mention de licence. Elle porte sur la version de 2026 (branche `claude`).
