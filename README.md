@@ -82,3 +82,7 @@ rpi <-- dev3
 ## About
 
 [Velnius](https://greyhawkonline.com/greyhawkwiki/Velnius) is the Oeridian god of the Sky and Weather.
+
+## License
+
+[MIT](LICENSE). `lib/Velnius_DHT/Velnius_DHT.cpp` is adapted from the DHT Unified Sensor example written by Tony DiCola for Adafruit Industries, also released under an MIT license.
