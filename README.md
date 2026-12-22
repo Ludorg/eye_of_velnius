@@ -106,4 +106,4 @@ La première version est conservée dans la branche [`historique`](https://githu
 
 ## Licence
 
-[MIT](LICENSE) : réutilisation libre, à condition de conserver la mention de licence. Elle porte sur la version de 2026 (branche `claude`).
+[MIT](LICENSE) : réutilisation libre, à condition de conserver la mention de licence. Elle porte sur les deux versions, branches `claude` et `historique`.
