@@ -120,7 +120,6 @@ Fait : le service `capteurs-microbit` utilise le compte `bureau`, et l’histori
 
 ### À décider ou à fournir
 
-- [ ] Garder le DHT11 du Pi 400 pour avoir l’humidité du bureau (il faudrait alors 5 DHT11)
 - [ ] Réserver l’adresse du Pi 400 dans la box
 
 ## En cas de problème
