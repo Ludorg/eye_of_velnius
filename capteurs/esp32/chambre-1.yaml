@@ -1,0 +1,7 @@
+# ESP32 de la piece ; le reste est dans base.yaml
+substitutions:
+  nom: chambre-1
+  mqtt_passe: !secret mqtt_chambre-1
+
+packages:
+  base: !include base.yaml

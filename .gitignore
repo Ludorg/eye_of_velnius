@@ -1,0 +1,11 @@
+# Mots de passe et donnees : ne jamais les publier
+secrets.yaml
+*.env
+*.bin
+*.db
+*.db-*
+
+# Fichiers produits
+.esphome/
+__pycache__/
+*.hex

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eye of Velnius</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTI4IDM4UTEwIDQ2LjEgMiAyOS43UTEyLjEgMzUgMjggMzh6IiBmaWxsPSIjZTAzMTJiIi8+PHBhdGggZD0iTTI4IDM4UTYuMiAzOS43IDIuOSAyMS40UTEyIDI5LjggMjggMzh6IiBmaWxsPSIjZjI4MDFkIi8+PHBhdGggZD0iTTI4IDM4UTQuOCAzMS43IDYuNyAxM1ExMy43IDI0LjQgMjggMzh6IiBmaWxsPSIjZjdjODFlIi8+PHBhdGggZD0iTTI4IDM4UTYuOCAyMy44IDE0LjEgNi4xUTE3LjggMTkuNyAyOCAzOHoiIGZpbGw9IiMzZmFlNDkiLz48cGF0aCBkPSJNMjggMzhRMTIgMTcuMiAyNC4yIDIuNVEyMy43IDE2LjkgMjggMzh6IiBmaWxsPSIjMmE3OGQ2Ii8+PHBhdGggZD0iTTI4IDM4UTE4LjggMTQuMiAzNC45IDMuOVEzMC4xIDE3LjEgMjggMzh6IiBmaWxsPSIjN2EzZmI1Ii8+PHBhdGggZD0iTTMzIDQxdjVNMzkgNDF2NSIgc3Ryb2tlPSIjYzk3NzJiIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1IDYzYTkgOSAwIDAgMS0xLTE4IDEwIDEwIDAgMCAxIDE2LTIgMTIgMTIgMCAwIDEgMjAgMyA4LjUgOC41IDAgMCAxIDAgMTd6IiBmaWxsPSIjOWRiNGNjIi8+PHBhdGggZD0iTTU1IDIxbDcgMy41LTcuNSAyLjV6IiBmaWxsPSIjYzk3NzJiIi8+PHBhdGggZD0iTTU1LjUgMjJjMCAzLTEgNS0xLjUgOC0xIDgtOCAxMy41LTE2IDEzLjUtNyAwLTEyLTMtMTQtOCA2IDAgMTEtMyAxNC04IDItMyAxLjUtNiAzLTguNSAxLjUtMi41IDQtNCA3LTQgNC41IDAgNy41IDMgNy41IDd6IiBmaWxsPSIjZjRlYWQ2IiBzdHJva2U9IiM2YjU3NDUiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTQ0IDI5YzAgNy02IDExLTE1IDkuNSA2LTEuNSA4LTcuNSAxNS05LjV6IiBmaWxsPSIjY2RiOTk1Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSIyMS41IiByPSIyLjEiIGZpbGw9IiMyYjFkMTIiLz48Y2lyY2xlIGN4PSI1MC43IiBjeT0iMjAuOCIgcj0iLjciIGZpbGw9IiNmZmYiLz48L3N2Zz4=">
+<style>
+:root{color-scheme:light;--page:#f6f6f6;--surface:#fff;--text:#191919;--text2:#666;--grid:#e6e6e6;--alerte:#c92a2b;--bon:#0b7d2b;--attention:#b35900;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101010;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--grid:#303030;--alerte:#e5484d;--bon:#2f9e44;--attention:#d9730d;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+h1{font-size:1.4rem;margin:0;display:flex;align-items:center;gap:10px}h1 svg{width:44px;height:44px;flex:none}.devise{margin:2px 0 16px;color:var(--text2);font-style:italic}
+.velnius{margin-top:24px}.velnius p{max-width:65ch;margin:10px 0 0;font-size:.95rem}h2{font-size:1rem;margin:0 0 8px}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-bottom:24px}
+.tuile,.carte{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:14px}
+.tuile b{display:block;font-size:1.6rem;font-weight:600;line-height:1.3;white-space:nowrap}
+.petit{color:var(--text2);font-size:.85rem}.muet{color:var(--text);font-size:.85rem}.muet::before{content:"⚠ ";color:var(--alerte)}
+.tete{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.voyant{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font:700 14px/1 system-ui,sans-serif;background:var(--text2)}
+.voyant.bon{background:var(--bon)}.voyant.attention{background:var(--attention)}.voyant.panne{background:var(--alerte)}
+.etat{font-size:.85rem;margin-top:6px}.douteux{font-size:.85rem;font-weight:600}.tuile b.doute{text-decoration:underline dotted var(--text2) 2px;text-underline-offset:5px}
+.reperes{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-12px 0 24px;font-size:.85rem;color:var(--text2)}.reperes .voyant{width:18px;height:18px;font-size:12px;margin-right:6px}
+.moyenne{font-size:.85rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--grid)}
+.choix{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+button{font:inherit;min-height:40px;padding:6px 14px;border:1px solid var(--grid);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--text);font-weight:600}
+.carte{margin-bottom:16px;position:relative}
+#courbes.charge{opacity:.5}
+svg{display:block;width:100%;touch-action:pan-y}svg text{fill:var(--text2);font-size:12px}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px;font-size:.85rem}
+.trait{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tirets{display:inline-block;width:20px;border-top:2px dashed var(--text2);margin-right:6px;vertical-align:middle}
+.bulle{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;font-size:.85rem;box-shadow:0 2px 8px #0003;white-space:nowrap}
+table{border-collapse:collapse;font-size:.85rem;margin-top:8px}td,th{padding:4px 14px 4px 0;text-align:left;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;color:var(--text2);font-size:.85rem;margin-top:8px}
+.piece{font-weight:600}.paire{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 2px}.paire>div{min-width:0}
+.pastille{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.barre{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:12px}.barre .choix{margin:0}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px 24px}
+.panneau{position:relative;min-width:0}.panneau h3{font-size:.95rem;margin:0}
+.an{display:inline-block;width:20px;border-top:2px solid var(--text2);margin:0 6px 0 0;vertical-align:middle}
+.defile{overflow-x:auto}
+</style></head><body><main>
+<h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M28 38Q10 46.1 2 29.7Q12.1 35 28 38z" fill="#e0312b"/><path d="M28 38Q6.2 39.7 2.9 21.4Q12 29.8 28 38z" fill="#f2801d"/><path d="M28 38Q4.8 31.7 6.7 13Q13.7 24.4 28 38z" fill="#f7c81e"/><path d="M28 38Q6.8 23.8 14.1 6.1Q17.8 19.7 28 38z" fill="#3fae49"/><path d="M28 38Q12 17.2 24.2 2.5Q23.7 16.9 28 38z" fill="#2a78d6"/><path d="M28 38Q18.8 14.2 34.9 3.9Q30.1 17.1 28 38z" fill="#7a3fb5"/><path d="M33 41v5M39 41v5" stroke="#c9772b" stroke-width="2.4" stroke-linecap="round"/><path d="M15 63a9 9 0 0 1-1-18 10 10 0 0 1 16-2 12 12 0 0 1 20 3 8.5 8.5 0 0 1 0 17z" fill="#9db4cc"/><path d="M55 21l7 3.5-7.5 2.5z" fill="#c9772b"/><path d="M55.5 22c0 3-1 5-1.5 8-1 8-8 13.5-16 13.5-7 0-12-3-14-8 6 0 11-3 14-8 2-3 1.5-6 3-8.5 1.5-2.5 4-4 7-4 4.5 0 7.5 3 7.5 7z" fill="#f4ead6" stroke="#6b5745" stroke-width="1.3" stroke-linejoin="round"/><path d="M44 29c0 7-6 11-15 9.5 6-1.5 8-7.5 15-9.5z" fill="#cdb995"/><circle cx="50" cy="21.5" r="2.1" fill="#2b1d12"/><circle cx="50.7" cy="20.8" r=".7" fill="#fff"/></svg>Eye of Velnius</h1>
+<p class="devise">Sous l’œil de Velnius, dieu du Ciel et du Temps.</p>
+<p id="etat" class="muet" role="status" hidden></p>
+<div id="tuiles" class="tuiles"></div>
+<div class="reperes"><span><span class="voyant bon" aria-hidden="true">✓</span>en marche</span><span><span class="voyant attention" aria-hidden="true">!</span>à vérifier</span><span><span class="voyant panne" aria-hidden="true">✕</span>ne répond plus</span></div>
+<div class="barre"><div id="choix" class="choix" role="group" aria-label="Période"></div>
+<div class="choix" role="group" aria-label="Affichage"><button id="pieces">Par pièce</button><button id="ensemble">Ensemble</button><button id="avant">Comparer à l’an dernier</button></div></div>
+<div id="courbes"></div>
+<details class="velnius"><summary>Qui est Velnius ?</summary>
+<p>Dans le monde de Greyhawk, l’un des univers de Donjons &amp; Dragons, Velnius est le dieu oeridien du Ciel et du Temps qu’il fait. Son symbole est un oiseau perché sur un nuage.</p>
+<p>Aîné de sa fratrie, il veille sur les dieux des vents et des saisons : Atroa au printemps, Sotillion en été, Wenta en automne et Telchur en hiver.</p>
+<p>Ici, son œil se pose sur les pièces de la maison. Bientôt, il surveillera aussi le ciel et la pluie.</p>
+</details>
+</main><script>
+// Noms affichés ; un capteur absent de la liste garde son identifiant.
+const PIECES={salon:'Salon',cuisine:'Cuisine',bureau:'Bureau','chambre-1':'Chambre 1','chambre-2':'Chambre 2'};
+const NOMS={temperature:['Température','°C',1],humidite:['Humidité','%',1],co2:['CO₂','ppm',0],luminosite:['Luminosité','lx',0],pression:['Pression','hPa',0],batterie:['Batterie','%',0]};
+const PERIODES=[['1 heure',1],['24 heures',24],['7 jours',168],['30 jours',720],['3 mois',2160],['1 an',8760],['2 ans',17520]];
+const RETARD=180,MUET=1200;// secondes sans mesure : à vérifier, puis en panne
+// Une valeur est suspecte hors des bornes, ou trop loin de la médiane des autres pièces.
+const DOUTE={temperature:{min:0,max:45,ecart:6},humidite:{min:10,max:95,ecart:15}};
+const DEHORS=[];// capteurs extérieurs : ni comparés, ni pris en compte dans la médiane
+// Le choix est gardé dans l'adresse : #heures,vue
+const [h0,v0]=location.hash.slice(1).split(',');
+let heures=PERIODES.some(p=>p[1]===+h0)?+h0:24,vue=['pieces','ensemble','avant'].includes(v0)?v0:'pieces';
+let mesures=null,histo=null,maj=0,couleurs={};
+const $=i=>document.getElementById(i);
+const nom=c=>PIECES[c]||c;
+const rang=g=>{const i=Object.keys(NOMS).indexOf(g);return i<0?99:i};// ordre d'affichage : celui de NOMS
+const infos=g=>NOMS[g]||[g,'',1];
+const nombre=(v,g,o)=>v.toLocaleString('fr-FR',{minimumFractionDigits:infos(g)[2],maximumFractionDigits:infos(g)[2],...o});
+const ecrire=(v,g)=>v==null?'–':nombre(v,g)+(infos(g)[1]?' '+infos(g)[1]:'');
+const ecart=(v,g)=>nombre(v,g,{signDisplay:'exceptZero'})+({'':'','%':' pts'}[infos(g)[1]]??' '+infos(g)[1]);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function svg(t,a,x){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+const trait=(classe,c)=>{const e=el('span',classe);if(c)e.style.background=c;return e};
+const age=s=>s<90?"à l'instant":s<5400?'il y a '+Math.round(s/60)+' min':s<172800?'il y a '+Math.round(s/3600)+' h':'il y a '+Math.round(s/86400)+' jours';
+async function lire(u){const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()}
+function colorer(l){// une couleur fixe par capteur, dans l'ordre de leur arrivée
+ [...l].sort((a,b)=>a.id-b.id).forEach(m=>{if(!(m.capteur in couleurs)){const n=Object.keys(couleurs).length;couleurs[m.capteur]=n<8?`var(--s${n+1})`:'var(--text2)'}})}
+const tri=(a,b)=>nom(a.capteur).localeCompare(nom(b.capteur),'fr')||rang(a.grandeur)-rang(b.grandeur);
+let suspects=new Map(),joignable=true;// identifiant de série -> raison
+function chercherSuspects(d){const r=new Map(),frais=d.mesures.filter(m=>d.maintenant-m.ts<=MUET);
+ frais.forEach(m=>{const k=DOUTE[m.grandeur];if(!k||DEHORS.includes(m.capteur))return;
+  if(m.valeur<k.min||m.valeur>k.max)return r.set(m.id,'valeur peu vraisemblable');
+  const v=frais.filter(x=>x.grandeur===m.grandeur&&x.capteur!==m.capteur&&!DEHORS.includes(x.capteur)).map(x=>x.valeur).sort((a,b)=>a-b),n=v.length;
+  if(n<2)return;// pas assez de pièces pour juger
+  const e=m.valeur-(v[n-1>>1]+v[n>>1])/2;if(Math.abs(e)>k.ecart)r.set(m.id,ecart(e,m.grandeur)+' par rapport aux autres pièces')});
+ return r}
+function etatCapteur(l){// [classe du voyant, signe, texte]
+ const ages=l.map(m=>mesures.maintenant-m.ts),s=Math.min(...ages);
+ if(!joignable)return['','?','État inconnu'];
+ if(s>MUET)return['panne','✕','Ne répond plus, dernière mesure '+age(s)];
+ if(s>RETARD)return['attention','!','En retard, dernière mesure '+age(s)];
+ const vieux=l.filter((m,i)=>ages[i]>RETARD);
+ if(vieux.length)return['attention','!','Mesure manquante : '+vieux.map(m=>infos(m.grandeur)[0].toLowerCase()).join(', ')];
+ const x=l.filter(m=>suspects.has(m.id));
+ if(x.length)return['attention','!','À vérifier : '+x.map(m=>infos(m.grandeur)[0].toLowerCase()+' '+suspects.get(m.id)).join(' ; ')];
+ return['bon','✓','En marche, '+age(s)]}
+async function dernieres(){try{
+ const d=await lire('api/dernieres');$('etat').hidden=true;joignable=true;colorer(d.mesures);mesures=d;
+ const avant=[...suspects.keys()].join();suspects=chercherSuspects(d);tuiles();if(avant!==[...suspects.keys()].join())dessiner();
+}catch(e){joignable=false;tuiles();$('etat').textContent='Serveur injoignable, valeurs peut-être anciennes.';$('etat').hidden=false}}
+function tuiles(){if(!mesures)return;
+ const periode=PERIODES.find(p=>p[1]===histo?.heures)?.[0],groupes=new Map();
+ [...mesures.mesures].sort(tri).forEach(m=>groupes.set(m.capteur,[...(groupes.get(m.capteur)||[]),m]));
+ const t=[...groupes].map(([c,l])=>{// une tuile par pièce
+  const e=el('div','tuile'),n=el('div','piece'),p=el('div','paire'),[k,signe,texte]=etatCapteur(l),tete=el('div','tete'),v=el('span','voyant '+k,signe);
+  v.setAttribute('aria-hidden','true');tete.append(n,v);n.append(trait('pastille',couleurs[c]),nom(c));
+  l.forEach(m=>{const d=el('div'),h=histo?.series.find(x=>x.id===m.id);x=suspects.has(m.id);d.append(el('b',x?'doute':'',ecrire(m.valeur,m.grandeur)),el('span','petit',infos(m.grandeur)[0]));if(x)d.append(el('div','douteux','⚠ suspecte'));
+   if(histo)d.append(el('div','petit','moy. '+ecrire(h?.moyenne,m.grandeur)));p.append(d)});
+  e.append(tete,p,el('div','etat',texte));if(periode)e.append(el('div','petit','moyennes sur '+periode));return e});
+ $('tuiles').replaceChildren(...(t.length?t:[el('p','petit','Aucune mesure reçue pour le moment.')]))}
+let demande=0;
+async function historique(){const h=heures,n=++demande;$('courbes').classList.add('charge');
+ try{const d=await lire('api/historique?heures='+h+(vue==='avant'?'&comparer=1':''));if(n!==demande)return;d.heures=h;histo=d;maj=Date.now();colorer(d.series);tuiles();dessiner()}
+ catch(e){}finally{if(n===demande)$('courbes').classList.remove('charge')}}
+function heure(ts,long){const n=(histo.fin-histo.debut)/3600,o=n<=1&&long?{hour:'2-digit',minute:'2-digit',second:'2-digit'}:n<=24?{hour:'2-digit',minute:'2-digit'}:n<=168&&long?{weekday:'short',hour:'2-digit',minute:'2-digit'}:long&&n<=720?{day:'numeric',month:'short',hour:'2-digit'}:n>8784?{month:'short',year:'numeric',...(long&&{day:'numeric'})}:{day:'numeric',month:'short'};return new Date(ts*1000).toLocaleString('fr-FR',o)}
+function dessiner(){if(!histo)return;const ouverts=new Set([...document.querySelectorAll('#courbes details[open]')].map(e=>e.dataset.g));
+ const g=[...new Set(histo.series.map(s=>s.grandeur))].sort((a,b)=>rang(a)-rang(b)||a.localeCompare(b));
+ $('courbes').replaceChildren(...g.map(x=>carte(x,histo.series.filter(s=>s.grandeur===x).sort(tri),ouverts.has(x))));
+ document.querySelectorAll('[data-courbe]').forEach(e=>e.trace());// après insertion : la largeur est connue
+ if(!g.length)$('courbes').append(el('p','petit','Pas encore d’historique sur cette période.'))}
+function echelle(series,comparer){const v=series.flatMap(s=>[s,comparer&&s.avant]).filter(s=>s&&s.min!=null);
+ let lo=Math.min(...v.map(s=>Math.min(...s.points.map(p=>p[1])))),hi=Math.max(...v.map(s=>Math.max(...s.points.map(p=>p[1]))));
+ const e=Math.max(hi-lo,2),brut=e/4,p10=10**Math.floor(Math.log10(brut)),pas=[1,2,5,10].map(k=>k*p10).find(k=>k>=brut),m=(e-(hi-lo))/2;
+ return{lo:Math.floor((lo-m)/pas)*pas,hi:Math.ceil((hi+m)/pas)*pas,pas}}
+const doute=s=>suspects.has(s.id)?' ⚠ suspecte':'';
+function carte(g,series,ouvert){
+ const c=el('section','carte'),comparer=vue==='avant',l=el('div','legende');
+ c.append(el('h2','',infos(g)[0]+(infos(g)[1]?' ('+infos(g)[1]+')':'')));
+ if(vue==='ensemble')series.forEach(s=>{const i=el('span');i.append(trait('trait',couleurs[s.capteur]),nom(s.capteur)+doute(s));l.append(i)});
+ if(comparer){const i=el('span');i.append(el('span','an'),'même période, un an avant');l.append(i)}
+ const i=el('span');i.append(el('span','tirets'),'moyenne de la période');l.append(i);c.append(l);
+ const y=echelle(series,comparer);
+ if(vue==='ensemble')c.append(courbe(g,series,y,260,false));
+ else{const gr=el('div','grille');series.forEach(s=>{const p=el('div','panneau'),a=s.avant,t=el('h3');t.append(trait('pastille',couleurs[s.capteur]),nom(s.capteur)+doute(s));
+  let x='moyenne '+ecrire(s.moyenne,g);if(comparer)x+=a?' · an dernier '+ecrire(a.moyenne,g)+(s.moyenne!=null?' ('+ecart(s.moyenne-a.moyenne,g)+')':''):' · pas de mesures il y a un an';
+  p.append(t,el('div','petit',x),courbe(g,[s],y,150,comparer));gr.append(p)});c.append(gr)}
+ const d=el('details'),z=el('div','defile'),tb=el('table'),tr=el('tr');d.dataset.g=g;d.open=ouvert;z.append(tb);d.append(el('summary','','Tableau'),z);
+ ['Pièce','Dernier','Moyenne','Min','Max',...(comparer?['Moyenne an dernier','Écart']:[])].forEach(x=>tr.append(el('th','',x)));tb.append(tr);
+ series.forEach(r=>{const l=el('tr'),a=r.avant;[nom(r.capteur)+doute(r),ecrire(r.points.at(-1)?.[1],g),ecrire(r.moyenne,g),ecrire(r.min,g),ecrire(r.max,g),...(comparer?[ecrire(a?.moyenne,g),a&&r.moyenne!=null?ecart(r.moyenne-a.moyenne,g):'–']:[])].forEach(x=>l.append(el('td','',x)));tb.append(l)});
+ c.append(d);return c}
+function courbe(g,series,y,H,comparer){const boite=el('div');boite.style.position='relative';boite.dataset.courbe='';boite.trace=()=>{
+ const W=Math.max(240,boite.clientWidth),G=40,D=10,T=10,B=22,{lo,hi,pas}=y,X=t=>G+(Math.max(t,histo.debut)-histo.debut)/(histo.fin-histo.debut)*(W-G-D),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ const s=svg('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':infos(g)[0]+', '+series.map(r=>nom(r.capteur)).join(', ')});
+ for(let v=lo;v<=hi+pas/2;v+=pas)s.append(svg('line',{x1:G,x2:W-D,y1:Y(v),y2:Y(v),stroke:'var(--grid)'}),svg('text',{x:G-6,y:Y(v)+4,'text-anchor':'end'},v.toLocaleString('fr-FR',{maximumFractionDigits:1})));
+ const n=W<560?2:6;for(let i=0;i<=n;i++){const t=histo.debut+(histo.fin-histo.debut)*i/n;s.append(svg('text',{x:X(t),y:H-4,'text-anchor':i===0?'start':i===n?'end':'middle'},heure(t)))}
+ const trou=Math.max(3*histo.pas,1800),tracer=(pts,c,l)=>{let d='',av=null;pts.forEach(([t,v])=>{d+=(av===null||t-av>trou?'M':'L')+X(t).toFixed(1)+' '+Y(v).toFixed(1);av=t});s.append(svg('path',{d,fill:'none',stroke:c,'stroke-width':l,'stroke-linejoin':'round','stroke-linecap':'round'}))};
+ if(comparer)series.forEach(r=>r.avant&&tracer(r.avant.points,'var(--text2)',1.5));
+ series.forEach(r=>{if(r.moyenne!=null)s.append(svg('line',{x1:G,x2:W-D,y1:Y(r.moyenne),y2:Y(r.moyenne),stroke:couleurs[r.capteur],'stroke-width':1.5,'stroke-dasharray':'6 5'}))});
+ series.forEach(r=>{if(!r.points.length)return;tracer(r.points,couleurs[r.capteur],2);const f=r.points.at(-1);s.append(svg('circle',{cx:X(f[0]),cy:Y(f[1]),r:4,fill:couleurs[r.capteur],stroke:'var(--surface)','stroke-width':2}))});
+ const fil=svg('line',{y1:T,y2:H-B,stroke:'var(--text2)',visibility:'hidden'}),bulle=el('div','bulle');bulle.hidden=true;s.append(fil);
+ const temps=[...new Set(series.flatMap(r=>[...r.points,...(comparer&&r.avant?r.avant.points:[])].map(p=>p[0])))].sort((a,b)=>a-b);
+ const proche=(pts,t)=>{if(!pts?.length)return;const p=pts.reduce((a,c)=>Math.abs(c[0]-t)<Math.abs(a[0]-t)?c:a);return Math.abs(p[0]-t)>trou?undefined:p[1]};
+ s.addEventListener('pointermove',e=>{if(!temps.length)return;const b=s.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width,vise=histo.debut+(x-G)/(W-G-D)*(histo.fin-histo.debut),t=temps.reduce((a,c)=>Math.abs(c-vise)<Math.abs(a-vise)?c:a);
+  fil.setAttribute('x1',X(t));fil.setAttribute('x2',X(t));fil.setAttribute('visibility','visible');bulle.replaceChildren(el('div','petit',heure(t,true)));
+  const ligne=(v,k,texte)=>{if(v==null)return;const l=el('div');l.append(k,el('strong','',ecrire(v,g)),' ',el('span','petit',texte));bulle.append(l)};
+  series.forEach(r=>{ligne(proche(r.points,t),trait('trait',couleurs[r.capteur]),nom(r.capteur));if(comparer)ligne(proche(r.avant?.points,t),el('span','an'),'un an avant')});
+  bulle.hidden=false;const px=X(t)*b.width/W;bulle.style.top='8px';bulle.style.left=Math.max(0,px+bulle.offsetWidth+12>b.width?px-bulle.offsetWidth-12:px+12)+'px'});
+ s.addEventListener('pointerleave',()=>{bulle.hidden=true;fil.setAttribute('visibility','hidden')});
+ boite.replaceChildren(s,bulle)};return boite}
+function etatBoutons(){[...$('choix').children].forEach((b,i)=>b.setAttribute('aria-pressed',PERIODES[i][1]===heures));
+ ['pieces','ensemble','avant'].forEach(v=>$(v).setAttribute('aria-pressed',v===vue));history.replaceState(null,'','#'+heures+','+vue)}
+function choisir(h,v){// deux ans contiennent déjà l'année d'avant : pas de comparaison
+ if(h===17520&&v==='avant'){if(vue==='avant')v='pieces';else h=8760}
+ heures=h;vue=v;etatBoutons();historique()}
+PERIODES.forEach(([n,h])=>{const b=el('button','',n);b.onclick=()=>choisir(h,vue);$('choix').append(b)});
+['pieces','ensemble','avant'].forEach(v=>$(v).onclick=()=>choisir(heures,v));
+let large=innerWidth;addEventListener('resize',()=>{if(innerWidth!==large){large=innerWidth;dessiner()}});
+dernieres();choisir(heures,vue);setInterval(dernieres,10000);
+setInterval(()=>{if(heures===1||Date.now()-maj>=(heures<=24?60000:600000))historique()},10000);
+</script></body></html>

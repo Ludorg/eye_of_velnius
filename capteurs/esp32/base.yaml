@@ -1,0 +1,40 @@
+# Partie commune aux ESP32 + DHT11 (GPIO 4), vers le serveur du rpi400.
+# Chaque piece a son fichier, qui donne "nom" (compte MQTT) et son mot de passe.
+esphome:
+  name: ${nom}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+mqtt:
+  broker: 192.168.1.145
+  username: ${nom}
+  password: ${mqtt_passe}
+  discovery: false
+  topic_prefix: null   # le compte ne peut ecrire que dans capteurs/<nom>/
+
+sensor:
+  - platform: dht
+    pin: GPIO4
+    model: DHT11
+    update_interval: 10s
+    temperature:
+      name: Temperature
+      state_topic: capteurs/${nom}/temperature
+      retain: false
+    humidity:
+      name: Humidite
+      state_topic: capteurs/${nom}/humidite
+      retain: false
